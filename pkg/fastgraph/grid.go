@@ -5,8 +5,8 @@ package fastgraph
 import "math"
 
 type GridCoord struct {
-	X int
-	Y int
+	X uint
+	Y uint
 }
 
 type Grid struct {
@@ -51,13 +51,11 @@ func LinesToGrid(lines []string, tilesPerByte int, encode func(rune) uint8, deco
 }
 
 func (g *Grid) GetCellTile(c GridCoord) uint8 {
-	x := uint(c.X)
-	y := uint(c.Y)
-	if x >= g.NumCols || y >= g.NumRows {
+	if c.X >= g.NumCols || c.Y >= g.NumRows {
 		return 0 // Out-of-bounds access - this is important for BFS
 	}
-	i := y*g.NumCols + x
-	byteIndex := i / uint(g.tilesPerByte)
+	i := c.Y*g.NumCols + c.X
+	byteIndex := i / g.tilesPerByte
 	shift := (i % g.tilesPerByte) * g.shiftFactor
 	return (g.Data[byteIndex] >> shift) & g.getMask()
 }
