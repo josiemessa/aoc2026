@@ -33,13 +33,16 @@ else
 package main
 
 import (
+	_ "embed"
 	"flag"
 	"fmt"
 	"io"
 	"log"
-
-	"github.com/josiemessa/aoc2026/pkg/utils"
+	"strings"
 )
+
+//go:embed input
+var input string
 
 func main() {
 	log.SetFlags(0)
@@ -49,8 +52,9 @@ func main() {
 		log.SetOutput(io.Discard)
 	}
 
-	lines := utils.ReadFileAsLines("input")
-	fmt.Println("Lines:", len(lines))
+	for line := range strings.SplitSeq(input, "\n") {
+		fmt.Println("Lines:", len(line))
+	}
 }
 EOF
 fi
